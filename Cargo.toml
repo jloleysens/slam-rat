@@ -1,0 +1,24 @@
+[package]
+name = "slam-rat"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.93"
+license = "GPL-3.0-or-later"
+description = "Bass distortion with protected lows and oversampled hard clipping"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+members = ["xtask"]
+resolver = "2"
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683", default-features = false, features = ["vst3"] }
+
+[dev-dependencies]
+hound = "3.5"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
