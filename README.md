@@ -22,8 +22,9 @@ Fixed 4× oversampling reduces aliasing; it does not eliminate it.
 
 ## Build
 
-With Rust 1.93+ and a native linker (Debian: `build-essential`;
-macOS: Xcode Command Line Tools):
+With Rust 1.93+ and a native linker (macOS: Xcode Command Line Tools).
+On Debian, install `build-essential pkg-config libx11-dev libx11-xcb-dev libgl-dev`
+for the OpenGL editor.
 
 ```sh
 cargo test --workspace --locked
@@ -72,14 +73,23 @@ The bundler attempts ad-hoc signing; this is a local development build, not a
 Developer ID-signed/notarized distribution.
 
 Logic Pro does not load VST3: it would need an AU version, which this project
-does not currently provide. macOS builds and DAW playback have not yet been
-validated; Linux builds, DSP tests, and plugin-factory loading have been checked.
+does not currently provide.
 
 ### Linux
 
 Copy the **whole** `Slam Rat.vst3` directory into `~/.vst3/` and rescan your DAW.
 
-There is no custom editor yet. Open the host's generic parameter view.
+## Editor
+
+![Slam Rat editor](assets/editor.png)
+
+Drag a knob up or down to change its value. Hold Shift for fine adjustments
+or double-click to reset the knob to its default. Use the host's bypass
+button to bypass the effect and its parameter view for numeric values.
+
+The hand-drawn editor artwork lives in `assets/artwork.svg`. After editing it,
+render the entire SVG to `assets/artwork.png` at 1408 × 1200 in RGBA format.
+
 Parameters and their stable IDs are saved/automated through NIH-plug. The plugin
 reports a half-second filter tail plus the FIR response length to avoid a host
 cutting off note endings.
@@ -121,9 +131,9 @@ will distort the drums/guitars too.
 
 Unit tests cover crossover summing, resampling latency/gain, stopband rejection,
 low-frequency retention, tail decay, reset, invalid samples, and sample-rate extremes.
-An actual DAW scan/playback and audio listening comparison are still required.
+The macOS editor has been checked in Pedalboard. A listening comparison is still required.
 Next: level-matched DI audition, aliasing/CPU measurements, more precise RAT gain
-shaping, optional low compression, cabinet voicing, and a custom editor.
+shaping, optional low compression, and cabinet voicing.
 
 ## Licensing
 
